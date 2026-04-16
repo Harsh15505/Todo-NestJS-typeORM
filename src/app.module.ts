@@ -10,6 +10,8 @@ import { TodoModule } from './todo/todo.module';
 import { Todo } from './todo/entities/todo.entity';
 import { User } from './users/entities/user.entity';
 import { UsersModule } from './users/users.module';
+import { RolesGuard } from './auth/guards/roles.guard';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -35,6 +37,7 @@ import { UsersModule } from './users/users.module';
     UsersModule,
     AuthModule,
     TodoModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [
@@ -43,6 +46,10 @@ import { UsersModule } from './users/users.module';
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    }
   ],
 })
-export class AppModule {}
+export class AppModule { }

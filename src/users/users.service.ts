@@ -20,6 +20,10 @@ export class UsersService {
         return this.usersRepository.findOne({ where: { id } });
     }
 
+    async findAll(): Promise<User[]> {
+        return this.usersRepository.find();
+    }
+
     async create(email: string, passwordHash: string): Promise<User> {
         const user = this.usersRepository.create({
             email: email.toLowerCase().trim(),
